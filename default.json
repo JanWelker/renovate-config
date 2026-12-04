@@ -62,6 +62,14 @@
       "automerge": false
     },
     {
+      "description": "Docker Hub lists only the first ten pages of a repository's tags, newest first, so for an official image with thousands of tags (python, node) the timestamp of the tag in use is never fetched. Its digest updates then have no timestamp, and a required one holds them forever. A digest is a rebuild of a tag already accepted, so these skip the release age.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"],
+      "matchPackageNames": ["docker.io/library/python", "python", "docker.io/library/node", "node"],
+      "minimumReleaseAge": null,
+      "prCreation": "immediate"
+    },
+    {
       "description": "A digest update from a trusted publisher is a rebuild of a tag already accepted, mostly base-package security fixes; it merges on green required checks like any digest instead of waiting for a human. A new tag from them still waits.",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["digest", "pinDigest"],
